@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오델로</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Classic Board Duel</p>
+        <h1>오델로</h1>
+        <p class="hero-copy">
+          흑백의 흐름을 읽고 모서리를 선점하세요. 사람끼리 둘 수도 있고, AI와 바로
+          대국할 수도 있습니다.
+        </p>
+      </section>
+
+      <section class="game-layout">
+        <div class="board-panel">
+          <div class="board-header">
+            <div class="status-block">
+              <span class="status-label">현재 차례</span>
+              <strong id="turn-indicator">흑</strong>
+            </div>
+            <div class="status-block">
+              <span class="status-label">가능한 수</span>
+              <strong id="move-count">4</strong>
+            </div>
+          </div>
+
+          <div class="board-stage">
+            <div class="board-coords top" aria-hidden="true">
+              <span>A</span>
+              <span>B</span>
+              <span>C</span>
+              <span>D</span>
+              <span>E</span>
+              <span>F</span>
+              <span>G</span>
+              <span>H</span>
+            </div>
+            <div class="board-coords left" aria-hidden="true">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+            </div>
+            <div id="board" class="board" role="grid" aria-label="오델로 보드"></div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel scoreboard">
+            <div class="score-card black">
+              <span class="score-label">흑</span>
+              <strong id="black-score">2</strong>
+            </div>
+            <div class="score-card white">
+              <span class="score-label">백</span>
+              <strong id="white-score">2</strong>
+            </div>
+          </section>
+
+          <section class="panel controls">
+            <div class="control-row">
+              <label for="mode-select">대국 모드</label>
+              <select id="mode-select">
+                <option value="ai">사람 vs AI</option>
+                <option value="human">2인 플레이</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label for="color-select">내 돌</label>
+              <select id="color-select">
+                <option value="black">흑</option>
+                <option value="white">백</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label for="difficulty-select">AI 난이도</label>
+              <select id="difficulty-select">
+                <option value="easy">쉬움</option>
+                <option value="normal" selected>보통</option>
+                <option value="hard">어려움</option>
+              </select>
+            </div>
+            <button id="restart-button" class="primary-button" type="button">
+              새 게임
+            </button>
+          </section>
+
+          <section class="panel info">
+            <h2>상태</h2>
+            <p id="status-message">
+              흑이 먼저 시작합니다. 둘 수 있는 칸이 밝게 표시됩니다.
+            </p>
+            <dl class="meta-list">
+              <div>
+                <dt>직전 수</dt>
+                <dd id="last-move">없음</dd>
+              </div>
+              <div>
+                <dt>게임 결과</dt>
+                <dd id="result-text">진행 중</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
